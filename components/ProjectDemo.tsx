@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import {
   Activity, BookOpen, Check, FileText, Fingerprint, Library, Link2, MessageCircle,
   MousePointer2, Orbit, Radio, ShieldAlert, ShieldCheck, Signal, Sparkles,
@@ -82,10 +82,21 @@ function PaymentWorkspace({ step }: { step: number }) {
 
 export function ProjectDemo({ project }: { project: Project }) {
   const [step, setStep] = useState(-1);
+  const preview = useRef<HTMLElement>(null);
   const captionId = useId();
   const space = project.slug === "spaceintel";
   const { stages } = project.demo;
   const last = stages.length - 1;
+
+  useEffect(() => {
+    // The pointer may already be inside the server-rendered preview at hydration.
+    const frame = requestAnimationFrame(() => {
+      if (matchMedia("(any-hover: hover)").matches && preview.current?.matches(":hover")) {
+        setStep(current => Math.max(current, 0));
+      }
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
 
   useEffect(() => {
     if (step < 0 || step >= last) return;
@@ -95,6 +106,7 @@ export function ProjectDemo({ project }: { project: Project }) {
 
   return (
     <figure
+      ref={preview}
       className={styles.preview}
       data-project={project.slug}
       role="group"

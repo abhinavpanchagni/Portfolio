@@ -111,6 +111,22 @@ test("research workspace streams an answer with a citation on keyboard focus", a
   await expect(demo.getByText("Ready for a question")).toBeVisible();
   await expect(page.getByRole("button", { name: "Run query" })).toHaveCount(0);
 });
+test("hovering a project before hydration starts its preview", async ({ page }) => {
+  let release!: () => void;
+  const scriptsReady = new Promise<void>(resolve => { release = resolve; });
+  await page.route("**/_next/static/**/*.js", async route => {
+    await scriptsReady;
+    await route.continue();
+  });
+  await page.goto("/#work", { waitUntil: "commit" });
+  const demo = page.getByRole("group", { name: "SpaceIntel illustrative workflow" });
+  try {
+    await demo.hover();
+  } finally {
+    release();
+  }
+  await expect(demo.getByText("Orbiter handbook · §2")).toBeVisible({ timeout: 10000 });
+});
 test("touch starts the payment preview and the stars follow the viewport", async ({ browser }) => {
   const context = await browser.newContext({ hasTouch: true, viewport: { width: 390, height: 844 } });
   const page = await context.newPage();
