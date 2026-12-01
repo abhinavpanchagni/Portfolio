@@ -41,7 +41,7 @@ export default function NetworkFigure() {
         <div ref={artwork} className={styles.parallax}>
           <Image
             className={styles.art}
-            src="/art/neural-field.svg"
+            src="/art/neural-field.webp"
             alt="A cobalt trefoil made of interconnected nodes and filaments"
             width={640}
             height={500}
