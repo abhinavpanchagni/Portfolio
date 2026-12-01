@@ -16,13 +16,20 @@ export function Starfield() {
       element!.width = width * ratio;
       element!.height = height * 2 * ratio;
       context!.setTransform(ratio, 0, 0, ratio, 0, 0);
-      for (let index = 0; index < 95; index++) {
-        const x = (((index * 127.73 + 19) % 997) / 997) * width;
-        const y = (((index * 79.37 + 43) % 991) / 991) * height;
-        context!.fillStyle = "rgba(207,226,255," + (0.2 + (index % 7) * 0.09) + ")";
+      const count = Math.min(360, Math.max(95, Math.round(width * height / 4300)));
+      let seed = 714;
+      function random() {
+        seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+        return seed / 4294967296;
+      }
+      for (let index = 0; index < count; index++) {
+        const x = random() * width;
+        const y = random() * height;
+        const radius = 0.55 + random() ** 2 * 1.1;
+        context!.fillStyle = "rgba(207,232,255," + (0.38 + random() * 0.53) + ")";
         for (const offset of [0, height]) {
           context!.beginPath();
-          context!.arc(x, y + offset, index % 9 === 0 ? 1.4 : 0.65, 0, Math.PI * 2);
+          context!.arc(x, y + offset, radius, 0, Math.PI * 2);
           context!.fill();
         }
       }
@@ -37,6 +44,7 @@ export function Starfield() {
       <canvas ref={canvas} className="starfield" />
       <span className="shooting-star shooting-star-one" />
       <span className="shooting-star shooting-star-two" />
+      <span className="shooting-star shooting-star-three" />
     </div>
   );
 }

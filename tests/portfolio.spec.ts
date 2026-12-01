@@ -55,8 +55,9 @@ test("skill cards show every skill and respond to keyboard and touch", async ({ 
   const page = await context.newPage();
   await page.goto("/#skills");
   const section = page.getByRole("region", { name: /Technical expertise/i });
-  await expect(section.getByRole("article")).toHaveCount(7);
-  await expect(section.getByRole("button")).toHaveCount(32);
+  await expect(section.getByRole("article")).toHaveCount(6);
+  await expect(section.getByRole("button")).toHaveCount(27);
+  await expect(section.getByText("Professional skills", { exact: true })).toHaveCount(0);
   await expect(section.locator("details")).toHaveCount(0);
   const languages = section.getByRole("article", { name: "Programming languages" });
   const java = languages.getByRole("button", { name: "Java", exact: true });
@@ -79,8 +80,13 @@ test("project interactions and case study links", async ({ page }) => {
   const demo = page.getByRole("group", {
     name: "PausePay illustrative workflow",
   });
-  await demo.getByRole("button", { name: "Alert", exact: true }).click();
-  await expect(demo.getByText(/Review before paying/)).toBeVisible();
+  await demo.hover();
+  await expect(demo.getByText("Found in message")).toBeVisible();
+  await expect(demo.getByText("Review before paying", { exact: true })).toBeVisible();
+  await page.mouse.move(0, 0);
+  await expect(demo.getByText("Hover to watch")).toBeVisible();
+  await demo.hover();
+  await expect(demo.getByText("Request", { exact: true })).toBeVisible();
   await page
     .getByRole("link", { name: "View case study for PausePay" })
     .click();
@@ -94,6 +100,27 @@ test("project interactions and case study links", async ({ page }) => {
     path: "test-results/case-pausepay.png",
     fullPage: true,
   });
+});
+test("research workspace streams an answer with a citation on keyboard focus", async ({ page }) => {
+  await page.goto("/projects/spaceintel/");
+  const demo = page.getByRole("group", { name: "SpaceIntel illustrative workflow" });
+  await demo.getByRole("button", { name: "Preview SpaceIntel workflow" }).focus();
+  await expect(demo.getByText("Passage selected")).toBeVisible();
+  await expect(demo.getByText("Orbiter handbook · §2")).toBeVisible({ timeout: 6500 });
+  await page.keyboard.press("Escape");
+  await expect(demo.getByText("Ready for a question")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Run query" })).toHaveCount(0);
+});
+test("touch starts the payment preview and the stars follow the viewport", async ({ browser }) => {
+  const context = await browser.newContext({ hasTouch: true, viewport: { width: 390, height: 844 } });
+  const page = await context.newPage();
+  await page.goto("/projects/pausepay/");
+  const demo = page.getByRole("group", { name: "PausePay illustrative workflow" });
+  await demo.getByRole("button", { name: "Preview PausePay workflow" }).tap();
+  await expect(demo.getByText("Flagged for review")).toBeVisible();
+  await expect(page.locator(".starfield-layer")).toHaveCSS("position", "fixed");
+  expect(await page.locator(".starfield-layer").evaluate(el => el.getBoundingClientRect().top)).toBe(0);
+  await context.close();
 });
 test("resume, metadata, sitemap and assets are served", async ({ request }) => {
   const resume = await request.get("/resume/Abhinav-Panchagnula-Resume.pdf");

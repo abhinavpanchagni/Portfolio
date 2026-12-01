@@ -30,22 +30,6 @@ export function MotionLayer() {
             scrollTrigger: { trigger: el, start: "top 96%", once: true },
           });
         });
-        gsap.utils.toArray<HTMLElement>(".demo-image img").forEach((el) => {
-          gsap.fromTo(
-            el,
-            { yPercent: -2 },
-            {
-              yPercent: 2,
-              ease: "none",
-              scrollTrigger: {
-                trigger: el.parentElement,
-                scrub: true,
-                start: "top bottom",
-                end: "bottom top",
-              },
-            },
-          );
-        });
       });
       cleanup = () => media.revert();
     }

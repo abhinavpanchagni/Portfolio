@@ -6,7 +6,7 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
 }
 
@@ -20,17 +20,15 @@
   padding: 27px 20px 18px;
   border: 1px solid #2b3c49;
   border-radius: 12px;
-  background: radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 52%), #080d13;
+  background: radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 52%), rgb(8 13 19 / 62%);
   transition: border-color 220ms, box-shadow 220ms;
 }
 
-.card:first-child { grid-column: span 2; }
 .card:nth-child(2) { --accent: #b7a8ff; }
 .card:nth-child(3) { --accent: #ffc196; }
 .card:nth-child(4) { --accent: #9dc3ff; }
 .card:nth-child(5) { --accent: #9ce0bd; }
 .card:nth-child(6) { --accent: #f2aad2; }
-.card:nth-child(7) { --accent: #f1d390; }
 
 .card:is(:hover, :focus-within) {
   border-color: color-mix(in srgb, var(--accent) 65%, #293540);
@@ -116,7 +114,7 @@
   gap: 8px;
   min-height: 40px;
   padding: 7px 10px;
-  background: #0d1620;
+  background: rgb(135 196 219 / 5%);
   border: 1px solid #31404d;
   border-radius: 7px;
   font: 500 15px/1.2 var(--font-sans), sans-serif;
@@ -134,7 +132,7 @@
 .skills svg { color: var(--accent); }
 .skills button:is(:hover, :focus-visible, [aria-pressed="true"]) {
   border-color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 11%, #0b1119);
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
 }
 .skills button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 @media (hover: hover) {
@@ -160,24 +158,10 @@
   font: 400 11px/1.5 var(--font-mono), monospace;
 }
 
-@media (min-width: 1150px) {
-  .card:first-child h3 { font-size: 32px; }
-  .card:first-child .skills {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-  .card:first-child .skills button {
-    flex-direction: column;
-    width: 100%;
-    padding: 12px 8px 9px;
-  }
-  .card:first-child .skills :is(img, svg) { width: 27px; height: 27px; }
-}
 @media (max-width: 1149px) {
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 650px) {
   .grid { grid-template-columns: minmax(0, 1fr); }
-  .card:first-child { grid-column: auto; }
   .skills button { min-height: 44px; }
 }

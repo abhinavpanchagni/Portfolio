@@ -14,7 +14,6 @@ export type Project = {
   sourceLabel: string;
   demo: {
     title: string;
-    action: string;
     example: string;
     stages: { name: string; text: string }[];
   };
@@ -118,7 +117,6 @@ export const projects: Project[] = [
     sourceLabel: "Read the streaming route",
     demo: {
       title: "Retrieval pipeline",
-      action: "Run query",
       example: "How is the sample orbiter powered?",
       stages: [
         {
@@ -180,7 +178,6 @@ export const projects: Project[] = [
     sourceLabel: "Read the API flow tests",
     demo: {
       title: "Context analysis",
-      action: "Check payment",
       example: "₹2,400 to a new recipient",
       stages: [
         {

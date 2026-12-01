@@ -1,4 +1,4 @@
-type SkillIcon = "database" | "api" | "socket" | "key" | "compass" | "team" | "mic" | "adapt" | "analysis";
+type SkillIcon = "database" | "api" | "socket" | "key";
 
 type Skill = { name: string; detail: string } & (
   | { logo: string }
@@ -66,16 +66,6 @@ export const skills: SkillGroup[] = [
       { name: "AWS Cloud", logo: "amazonwebservices", detail: "Run workloads using cloud compute, networking and storage." },
       { name: "Linux", logo: "linux", detail: "Manage processes, permissions and services from the shell." },
       { name: "Windows", logo: "windows11", detail: "Develop and troubleshoot applications with Windows and PowerShell." },
-    ],
-  },
-  {
-    name: "Professional skills",
-    items: [
-      { name: "Leadership", icon: "compass", detail: "Set a direction and help a team make decisions together." },
-      { name: "Team Management", icon: "team", detail: "Coordinate ownership, priorities and handoffs across a project." },
-      { name: "Public Speaking", icon: "mic", detail: "Explain technical decisions to an audience and make room for questions." },
-      { name: "Adaptability", icon: "adapt", detail: "Adjust an approach when requirements or evidence change." },
-      { name: "Analytical Skills", icon: "analysis", detail: "Break a problem into testable parts and compare possible explanations." },
     ],
   },
 ];

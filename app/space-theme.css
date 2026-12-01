@@ -7,7 +7,14 @@
   --blue: #84e4ed;
 }
 body {
-  background: #020304;
+  background-color: #020304;
+  background-image:
+    radial-gradient(circle at 27px 38px, #cadffc7a 0 .8px, transparent 1.3px),
+    radial-gradient(circle at 117px 76px, #a4d6e96b 0 .65px, transparent 1.15px),
+    radial-gradient(circle at 59px 156px, #ecf8ffa3 0 .85px, transparent 1.5px),
+    radial-gradient(circle at 213px 109px, #adbde17a 0 .7px, transparent 1.2px),
+    radial-gradient(circle at 141px 52px, #abccde70 0 .7px, transparent 1.1px);
+  background-size: 181px 199px, 227px 173px, 337px 283px, 293px 311px, 257px 239px;
 }
 body > .page-enter,
 body > .site-header,
@@ -38,7 +45,7 @@ body > .skip-link {
   left: 0;
   width: 100%;
   height: 200%;
-  animation: star-drift 100s linear infinite;
+  animation: star-drift 65s linear infinite;
 }
 @keyframes star-drift {
   from { transform: translateY(-50%); }
@@ -50,14 +57,16 @@ body > .skip-link {
   height: 1px;
   background: linear-gradient(90deg, transparent, #d3f2ff);
   opacity: 0;
-  animation: shooting-star 11s linear infinite;
+  animation: shooting-star 9s linear infinite;
 }
-.shooting-star-one { top: 6%; left: 36%; }
-.shooting-star-two { top: 24%; right: 5%; animation-delay: 5.5s; }
+.shooting-star-one { top: -3%; left: 42%; animation-delay: -1s; }
+.shooting-star-two { top: 14%; left: 92%; animation-delay: -4s; }
+.shooting-star-three { top: 51%; left: 31%; animation-delay: -7s; }
 @keyframes shooting-star {
-  0%, 75%, 100% { opacity: 0; transform: translate(0,0) rotate(-53deg); }
-  77% { opacity: .8; }
-  89% { opacity: 0; transform: translate(-230px,310px) rotate(-53deg); }
+  0%, 22%, 100% { opacity: 0; }
+  0% { transform: translate3d(0, 0, 0) rotate(132deg); }
+  4% { opacity: .72; }
+  22%, 100% { transform: translate3d(-24vmin, 27vmin, 0) rotate(132deg); }
 }
 h1,
 h2,
@@ -107,7 +116,7 @@ h2 {
   color: #b5c5ce;
 }
 .nav-resume {
-  background: #0b151bb3;
+  background: rgb(140 197 215 / 8%);
   color: #d9f0f4;
   border-color: #384b58;
 }
@@ -186,22 +195,22 @@ h2 {
   font-size: 11px;
 }
 .primary {
-  background: #b3f3f0;
-  color: #051215;
-  border-color: #b3f3f0;
+  background: rgb(105 219 225 / 15%);
+  color: #d5fffc;
+  border-color: #68a6ac;
 }
 .primary:hover {
-  background: #d0fffa;
+  background: rgb(105 219 225 / 25%);
   border-color: #d0fffa;
 }
 .secondary {
-  background: #091218d9;
+  background: rgb(119 178 207 / 7%);
   color: #d5e9f1;
   border-color: #344d5c;
 }
 .secondary:hover {
   border-color: #84e4ed;
-  background: #10262f;
+  background: rgb(119 178 207 / 16%);
 }
 .button {
   font-size: 14px;
@@ -258,7 +267,7 @@ h2 {
   gap: 12px;
   width: 240px;
   padding: 14px 17px;
-  background: linear-gradient(115deg, #0d1a21e0, #030608e6);
+  background: linear-gradient(115deg, #10242b99, #03060888);
   border: 1px solid #39515c;
   border-radius: 5px;
   transition:
@@ -668,54 +677,6 @@ h2 {
   background: #09141bcf;
   font-size: 12px;
 }
-.demo {
-  background: #030b14ee;
-  border-color: #375a6a;
-  border-radius: 5px;
-  box-shadow: 0 25px 65px #0008;
-}
-.demo-bar {
-  color: #c0d9e3;
-  font-size: 12px;
-}
-.demo-bar small {
-  font-size: 10px;
-  color: #aac3d2;
-}
-.demo-panel {
-  background: #08121aef;
-}
-.stage-buttons button {
-  color: #b4c9d5;
-  font-size: 11px;
-  min-height: 36px;
-}
-.stage-buttons button[aria-pressed="true"] {
-  color: #a4f4f1;
-}
-.stage-buttons button[aria-pressed="true"] i {
-  background: #a4f4f1;
-  border-color: #a4f4f1;
-  box-shadow: none;
-}
-.demo-readout {
-  font-size: 13px;
-  min-height: 72px;
-  color: #b8ceda;
-}
-.demo-play {
-  font-size: 12px;
-  min-height: 36px;
-  color: #b6eef1;
-  background: #122c34;
-  border-color: #3b6169;
-}
-.demo-counter {
-  color: #a3c0cf;
-}
-.pay-demo .demo-readout {
-  color: #c5e1d0;
-}
 .repository-section {
   margin-top: 84px;
   padding-top: 38px;
@@ -748,7 +709,7 @@ h2 {
   display: flex;
   flex-direction: column;
   padding: 25px;
-  background: linear-gradient(145deg, #0b161cbb, #020405d9);
+  background: linear-gradient(145deg, #0b161c99, #02040570);
   border: 1px solid #2b424e;
   border-top-color: #6b9eac;
 }
@@ -896,7 +857,7 @@ h2 {
   letter-spacing: 0.04em;
 }
 .transmission-console {
-  background: linear-gradient(145deg, #0c1920f0, #020608f5);
+  background: linear-gradient(145deg, #0c1920bb, #02060888);
   border: 1px solid #3b5969;
   border-top-color: #8dc7d0;
   border-radius: 5px;
@@ -1240,13 +1201,6 @@ h2 {
   }
   .project-story > p.implementation {
     font-size: 14px;
-  }
-  .demo-readout {
-    min-height: 85px;
-    font-size: 12px;
-  }
-  .stage-buttons button {
-    font-size: 10px;
   }
   .repository-section {
     margin-top: 55px;

@@ -2,13 +2,12 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { Activity, Cable, ChartNoAxesColumn, Compass, Database, KeyRound, Mic, Route, Shuffle, Users } from "lucide-react";
+import { Activity, Cable, Database, KeyRound, Route } from "lucide-react";
 import { skills, type SkillGroup } from "@/data/skills";
 import styles from "./expertise.module.css";
 
 const symbols = {
-  database: Database, api: Route, socket: Cable, key: KeyRound, compass: Compass,
-  team: Users, mic: Mic, adapt: Shuffle, analysis: ChartNoAxesColumn,
+  database: Database, api: Route, socket: Cable, key: KeyRound,
 };
 
 function SkillCard({ group }: { group: SkillGroup }) {
