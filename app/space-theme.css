@@ -20,6 +20,7 @@ body > .site-header {
   position: fixed;
   z-index: 40;
 }
+body > .page-enter { animation: none; }
 body > .skip-link {
   position: fixed;
   z-index: 100;
@@ -37,7 +38,6 @@ body > .skip-link {
   left: 0;
   width: 100%;
   height: calc(100% + 70px);
-  animation: star-drift 35s linear infinite alternate;
 }
 .shooting-star {
   position: absolute;
@@ -51,7 +51,6 @@ body > .skip-link {
 .shooting-star-two { top: 24%; right: 5%; animation-delay: 5.5s; }
 .starfield-layer[data-paused="true"] .starfield,
 .starfield-layer[data-paused="true"] .shooting-star { animation-play-state: paused; }
-@keyframes star-drift { from { transform: translateY(0); } to { transform: translateY(70px); } }
 @keyframes shooting-star {
   0%, 75%, 100% { opacity: 0; transform: translate(0,0) rotate(-53deg); }
   77% { opacity: .8; }
