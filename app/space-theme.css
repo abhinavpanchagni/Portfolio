@@ -626,8 +626,7 @@ h2 {
 .focus-list li {
   font-size: 14px;
 }
-.focus-list svg,
-.skill-list summary > svg:first-child {
+.focus-list svg {
   color: #86d5e5;
 }
 .project-story h3 {
@@ -792,17 +791,6 @@ h2 {
   gap: 7px;
   font-size: 13px;
   color: #ccedf1;
-}
-.skill-list details {
-  border-color: #2a3a46;
-  background: linear-gradient(90deg, transparent, #0b161944);
-}
-.skill-list summary {
-  font-size: 17px;
-  color: #c9dfe7;
-}
-.skill-list .tags li {
-  font-size: 14px;
 }
 .award-list {
   gap: 50px;

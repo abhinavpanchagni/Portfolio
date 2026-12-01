@@ -7,30 +7,23 @@ import {
   Award,
   Binary,
   Blocks,
-  Braces,
-  ChevronDown,
-  Cpu,
-  Database,
   Github,
-  Globe2,
   Layers3,
   Mail,
   MapPin,
   Network,
   ShieldCheck,
-  Users,
-  Wrench,
 } from "lucide-react";
 import { MagneticLink } from "@/components/MagneticLink";
 import { OrbitalHero } from "@/components/OrbitalHero";
 import { ContactSection } from "@/components/ContactSection";
 import { ProjectDemo } from "@/components/ProjectDemo";
 import { SectionLabel } from "@/components/SectionLabel";
-import { awards, profile, skills } from "@/data/portfolio";
+import { ExpertiseGrid } from "@/components/ExpertiseGrid";
+import { awards, profile } from "@/data/portfolio";
 import { projects, repositoryProjects } from "@/data/projects";
 
 const focusIcons = [Layers3, Network, Blocks, ShieldCheck];
-const skillIcons = [Braces, Blocks, Globe2, Database, Wrench, Cpu, Users];
 
 export default function Home() {
   return (
@@ -228,35 +221,14 @@ export default function Home() {
       </section>
       <section
         id="skills"
-        className="shell section-pad split-section"
+        className="shell section-pad"
         aria-labelledby="skills-title"
       >
-        <div>
-          <SectionLabel>Toolkit</SectionLabel>
-          <h2 id="skills-title">
-            Technical
-            <br /> <em>expertise.</em>
-          </h2>
-        </div>
-        <div className="skill-list">
-          {skills.map((group, i) => {
-            const Icon = skillIcons[i];
-            return (
-              <details key={group.name} name="skill" open={i === 0}>
-                <summary>
-                  <Icon />
-                  <span>{group.name}</span>
-                  <ChevronDown />
-                </summary>
-                <ul className="tags">
-                  {group.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </details>
-            );
-          })}
-        </div>
+        <SectionLabel>Toolkit</SectionLabel>
+        <h2 id="skills-title">
+          Technical <em>expertise.</em>
+        </h2>
+        <ExpertiseGrid />
       </section>
       <section
         className="awards-section section-pad"

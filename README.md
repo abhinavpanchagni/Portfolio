@@ -28,7 +28,7 @@ The production build exports to `out/`. The start script serves this export loca
 
 ## Customize
 
-- Edit `data/portfolio.ts` for biography, links, skills and awards.
+- Edit `data/portfolio.ts` for biography, links and awards. Edit `data/skills.ts` for Technical Expertise cards.
 - Edit `data/projects.ts` for case-study content, source links, stacks and illustrative workflow data.
 - Replace `public/resume/Abhinav-Panchagnula-Resume.pdf` when updating the résumé. The included copy has the mobile-phone line redacted from the supplied PDF.
 - Set `profile.linkedin` to a verified URL to display LinkedIn.

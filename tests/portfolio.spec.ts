@@ -50,6 +50,30 @@ test("achievements lead directly to contact and search is removed", async ({ pag
   await page.keyboard.press("Control+k");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
+test("skill cards show every skill and respond to keyboard and touch", async ({ browser }) => {
+  const context = await browser.newContext({ hasTouch: true, viewport: { width: 390, height: 844 } });
+  const page = await context.newPage();
+  await page.goto("/#skills");
+  const section = page.getByRole("region", { name: /Technical expertise/i });
+  await expect(section.getByRole("article")).toHaveCount(7);
+  await expect(section.getByRole("button")).toHaveCount(32);
+  await expect(section.locator("details")).toHaveCount(0);
+  const languages = section.getByRole("article", { name: "Programming languages" });
+  const java = languages.getByRole("button", { name: "Java", exact: true });
+  await java.tap();
+  await expect(java).toHaveAttribute("aria-pressed", "true");
+  await expect(languages.locator("[aria-live]")).toContainText("statically typed JVM");
+  await java.focus();
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Enter");
+  await expect(languages.getByRole("button", { name: "Kotlin" })).toHaveAttribute("aria-pressed", "true");
+  await expect(java).toHaveAttribute("aria-pressed", "false");
+  for (const logo of await section.locator("img").all()) {
+    await logo.scrollIntoViewIfNeeded();
+    await expect.poll(() => logo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  }
+  await context.close();
+});
 test("project interactions and case study links", async ({ page }) => {
   await page.goto("/");
   const demo = page.getByRole("group", {

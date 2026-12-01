@@ -691,40 +691,6 @@ p {
 .pay-demo .demo-counter {
   color: #9ab4a6;
 }
-.skill-list details {
-  border-bottom: 1px solid var(--line);
-  padding: 0 0 15px;
-  margin-bottom: 16px;
-}
-.skill-list summary {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  cursor: pointer;
-  list-style: none;
-  padding: 9px 0;
-  color: #cbd0dc;
-  font-size: 14px;
-}
-.skill-list summary > svg:first-child {
-  width: 18px;
-  color: #929fc4;
-}
-.skill-list summary > svg:last-child {
-  width: 14px;
-  margin-left: auto;
-  transition: transform 0.2s;
-}
-.skill-list details[open] summary > svg:last-child {
-  transform: rotate(180deg);
-}
-.skill-list .tags {
-  margin: 14px 0 4px 32px;
-}
-.skill-list .tags li {
-  font-size: 13px;
-  padding: 5px 12px;
-}
 .awards-section {
   border-block: 1px solid var(--line);
   background: #0d1017;
@@ -1421,12 +1387,6 @@ p {
   }
   .demo-bar {
     padding: 12px 16px;
-  }
-  .skill-list summary {
-    font-size: 14px;
-  }
-  .skill-list .tags {
-    margin-left: 0;
   }
   .award-list {
     grid-template-columns: 1fr;

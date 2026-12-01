@@ -34,34 +34,6 @@ export const navigation = [
   { id: "contact", label: "Contact" },
 ];
 
-export const skills = [
-  {
-    name: "Programming languages",
-    items: ["Python", "Java", "Kotlin", "C", "JavaScript", "TypeScript", "SQL"],
-  },
-  { name: "Frameworks", items: ["FastAPI", "Flask", "Next.js", "Node.js"] },
-  {
-    name: "Web technologies",
-    items: ["HTML", "CSS", "REST APIs", "WebSockets", "JWT"],
-  },
-  {
-    name: "Databases",
-    items: ["PostgreSQL", "Microsoft SQL Server", "Redis", "Supabase"],
-  },
-  { name: "Development tools", items: ["Docker", "Git", "GitHub", "Pytest"] },
-  { name: "Platforms", items: ["AWS Cloud", "Linux", "Windows"] },
-  {
-    name: "Professional skills",
-    items: [
-      "Leadership",
-      "Team Management",
-      "Public Speaking",
-      "Adaptability",
-      "Analytical Skills",
-    ],
-  },
-];
-
 export const awards = [
   {
     mark: "Top",
