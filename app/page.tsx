@@ -26,7 +26,7 @@ import { OrbitalHero } from "@/components/OrbitalHero";
 import { ContactSection } from "@/components/ContactSection";
 import { ProjectDemo } from "@/components/ProjectDemo";
 import { SectionLabel } from "@/components/SectionLabel";
-import { awards, education, profile, skills } from "@/data/portfolio";
+import { awards, profile, skills } from "@/data/portfolio";
 import { projects, repositoryProjects } from "@/data/projects";
 
 const focusIcons = [Layers3, Network, Blocks, ShieldCheck];
@@ -295,37 +295,6 @@ export default function Home() {
               </article>
             ))}
           </div>
-        </div>
-      </section>
-      <section
-        id="education"
-        className="shell section-pad split-section education"
-        aria-labelledby="education-title"
-      >
-        <div>
-          <SectionLabel>Academic background</SectionLabel>
-          <h2 id="education-title">
-            Education<em>.</em>
-          </h2>
-        </div>
-        <div className="timeline">
-          {education.map((school) => (
-            <article key={school.school} data-reveal>
-              <span className="mono">{school.years}</span>
-              <h3>{school.school}</h3>
-              <p>{school.course}</p>
-              <span className="location">
-                <MapPin size={14} />
-                {school.place}
-              </span>
-              <details>
-                <summary>
-                  Academic result <ChevronDown size={14} />
-                </summary>
-                <p>{school.score}</p>
-              </details>
-            </article>
-          ))}
         </div>
       </section>
       <ContactSection />

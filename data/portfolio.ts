@@ -79,23 +79,6 @@ export const awards = [
   },
 ];
 
-export const education = [
-  {
-    school: "B V Raju Institute of Technology",
-    course: "Bachelor of Technology · Computer Science and Engineering",
-    years: "2024–2028",
-    place: "Narsapur, India",
-    score: "CGPA · 7.75/10",
-  },
-  {
-    school: "Narayana Junior College",
-    course: "Intermediate · MPC",
-    years: "2022–2024",
-    place: "Nallakunta, Hyderabad",
-    score: "Marks · 810/1000",
-  },
-];
-
 export const volunteering = {
   title: "WAMS 2026",
   role: "Volunteer",

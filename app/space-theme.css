@@ -34,10 +34,15 @@ body > .skip-link {
 }
 .starfield {
   position: absolute;
-  top: -70px;
+  top: 0;
   left: 0;
   width: 100%;
-  height: calc(100% + 70px);
+  height: 200%;
+  animation: star-drift 100s linear infinite;
+}
+@keyframes star-drift {
+  from { transform: translateY(-50%); }
+  to { transform: translateY(0); }
 }
 .shooting-star {
   position: absolute;
@@ -49,34 +54,10 @@ body > .skip-link {
 }
 .shooting-star-one { top: 6%; left: 36%; }
 .shooting-star-two { top: 24%; right: 5%; animation-delay: 5.5s; }
-.starfield-layer[data-paused="true"] .starfield,
-.starfield-layer[data-paused="true"] .shooting-star { animation-play-state: paused; }
 @keyframes shooting-star {
   0%, 75%, 100% { opacity: 0; transform: translate(0,0) rotate(-53deg); }
   77% { opacity: .8; }
   89% { opacity: 0; transform: translate(-230px,310px) rotate(-53deg); }
-}
-.starfield-toggle {
-  position: fixed;
-  bottom: 18px;
-  right: 20px;
-  z-index: 35;
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  min-height: 36px;
-  padding: 8px 12px;
-  background: #05090ef2;
-  border: 1px solid #3a4e5b;
-  border-radius: 4px;
-  color: #b6cbd6;
-  font:
-    10px var(--font-mono),
-    monospace;
-}
-.starfield-toggle svg {
-  width: 12px;
-  height: 12px;
 }
 h1,
 h2,
@@ -129,10 +110,6 @@ h2 {
   background: #0b151bb3;
   color: #d9f0f4;
   border-color: #384b58;
-}
-.command-trigger {
-  color: #b9cbd6;
-  border-color: #344652;
 }
 .hero {
   padding-top: 82px;
@@ -633,7 +610,6 @@ h2 {
   white-space: nowrap;
 }
 .about,
-.education,
 .work-section,
 .awards-section,
 .contact {
@@ -1069,13 +1045,6 @@ h2 {
   background: #060d13;
   border-color: #476775;
 }
-.site-dialog li[aria-selected="true"] {
-  background: #173641;
-  color: #cefbfa;
-}
-.command-search {
-  border-color: #425d6b;
-}
 .case-page .case-intro h1 {
   text-transform: uppercase;
   letter-spacing: 0.015em;
@@ -1373,13 +1342,6 @@ h2 {
   .contact-destinations > a > svg {
     width: 14px;
   }
-  .starfield-toggle {
-    bottom: 12px;
-    right: 12px;
-    padding: 7px 9px;
-    min-height: 32px;
-    font-size: 9px;
-  }
   .footer {
     min-height: 130px;
     padding-bottom: 35px;
@@ -1389,6 +1351,9 @@ h2 {
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .starfield {
+    animation: star-drift 600s linear infinite !important;
+  }
   .helmet,
   .astronaut-face,
   .eye {
@@ -1397,9 +1362,6 @@ h2 {
   }
   .pointer-note {
     visibility: hidden;
-  }
-  .starfield-toggle {
-    display: none;
   }
 }
 @media (hover: none) {

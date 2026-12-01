@@ -27,7 +27,7 @@ const orbitDetails = [
     icon: GraduationCap,
     label: "Currently",
     value: "CSE student · BVRIT",
-    href: "#education",
+    href: "#about",
   },
 ];
 

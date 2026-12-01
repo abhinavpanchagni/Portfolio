@@ -27,33 +27,28 @@ for (const width of [375, 390, 768, 1024, 1440, 1920]) {
     expect(errors).toEqual([]);
   });
 }
-test("mobile navigation and academic details", async ({ page }) => {
+test("mobile navigation and menu focus", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   await page.getByRole("button", { name: "Open navigation menu" }).click();
   const dialog = page.getByRole("dialog");
   await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole("button", { name: /command|search/i })).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  const menu = page.getByRole("button", { name: "Open navigation menu" });
+  await expect(menu).toBeFocused();
+  await menu.click();
   await dialog.getByRole("link", { name: "Work", exact: true }).click();
   await expect(dialog).not.toBeVisible();
   await expect(page).toHaveURL(/#work/);
-  await page.locator("#education summary").first().click();
-  await expect(page.getByText("CGPA · 7.75/10")).toBeVisible();
 });
-test("command palette keyboard navigation and focus return", async ({
-  page,
-}) => {
+test("achievements lead directly to contact and search is removed", async ({ page }) => {
   await page.goto("/");
-  const trigger = page.getByRole("button", { name: "Open command palette" });
-  await trigger.click();
-  await page.getByRole("combobox").fill("SpaceIntel");
-  await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(/projects\/spaceintel/);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "SpaceIntel.",
-  );
-  await trigger.click();
-  await page.keyboard.press("Escape");
-  await expect(trigger).toBeFocused();
+  await expect(page.locator("#achievements + #contact")).toBeVisible();
+  await expect(page.locator('#education, a[href$="#education"]')).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /command palette|search/i })).toHaveCount(0);
+  await page.keyboard.press("Control+k");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 test("project interactions and case study links", async ({ page }) => {
   await page.goto("/");
@@ -111,16 +106,20 @@ for (const route of ["/", "/projects/spaceintel/", "/projects/pausepay/"]) {
   });
 }
 
-test("astronaut follows the pointer and star motion can be paused", async ({
+test("astronaut follows the pointer and star motion runs automatically", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/");
-  await page.getByRole("button", { name: "Pause starfield animation" }).click();
-  await expect(
-    page.getByRole("button", { name: "Play starfield animation" }),
-  ).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("button", { name: /starfield|star motion/i })).toHaveCount(0);
+  const stars = page.locator(".starfield");
+  for (const reducedMotion of ["reduce", "no-preference"] as const) {
+    await page.emulateMedia({ reducedMotion });
+    await expect(stars).toHaveCSS("animation-name", "star-drift");
+    await expect(stars).toHaveCSS("animation-iteration-count", "infinite");
+    await expect(stars).toHaveCSS("animation-play-state", "running");
+  }
   await page.mouse.move(1200, 250);
   await expect
     .poll(async () =>
