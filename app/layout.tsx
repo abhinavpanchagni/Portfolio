@@ -3,25 +3,26 @@ import localFont from "next/font/local";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { MotionLayer } from "@/components/MotionLayer";
+import { Starfield } from "@/components/Starfield";
 import { profile } from "@/data/portfolio";
 import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
+import "./space-theme.css";
 
 const sans = localFont({
-  src: "../node_modules/geist/dist/fonts/geist-sans/Geist-Variable.woff2",
+  src: "../node_modules/@fontsource/barlow/files/barlow-latin-400-normal.woff2",
   variable: "--font-sans",
-  weight: "100 900",
+  weight: "400",
   display: "swap",
 });
 const serif = localFont({
-  src: "../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2",
+  src: "../node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-600-normal.woff2",
   variable: "--font-serif",
-  weight: "400",
-  style: "italic",
+  weight: "600",
   display: "swap",
 });
 const mono = localFont({
-  src: "../node_modules/geist/dist/fonts/geist-mono/GeistMono-Regular.woff2",
+  src: "../node_modules/@fontsource/space-mono/files/space-mono-latin-400-normal.woff2",
   variable: "--font-mono",
   weight: "400",
   display: "swap",
@@ -53,7 +54,7 @@ export const metadata: Metadata = {
 };
 export const viewport: Viewport = {
   colorScheme: "dark",
-  themeColor: "#090b10",
+  themeColor: "#020304",
 };
 const person = {
   "@context": "https://schema.org",
@@ -77,6 +78,7 @@ export default function RootLayout({
       className={[sans.variable, serif.variable, mono.variable].join(" ")}
     >
       <body>
+        <Starfield />
         <a className="skip-link" href="#main">
           Skip to content
         </a>

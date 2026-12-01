@@ -1,6 +1,6 @@
 # Abhinav Panchagnula’s portfolio
 
-A responsive Next.js App Router portfolio with TypeScript, Tailwind CSS, original computational artwork, GSAP ScrollTrigger, Motion interactions, and two interactive project case studies.
+A space-themed Next.js App Router portfolio with TypeScript, Tailwind CSS, a black starfield, a pointer-responsive astronaut, GSAP ScrollTrigger, Motion interactions, and interactive project case studies.
 
 ## Run locally
 
@@ -34,7 +34,9 @@ The production build exports to `out/`. The start script serves this export loca
 - Set `profile.linkedin` to a verified URL to display LinkedIn.
 - Set `SITE_URL` to the final public origin before building. Vercel project URL variables are also supported.
 - Adjust theme and responsive styling in `app/globals.css`.
-- Original artwork lives in `public/art/`. Rebuild the hero SVG with `node scripts/generate-network.mjs`.
+- The hero character lives in `components/OrbitalHero.tsx`. Its helmet and face follow the pointer on desktop. Update its orbit details there when your interests change.
+- The fixed starfield lives in `components/Starfield.tsx`. Its pause control, reduced-motion support and visibility handling govern the background animation.
+- Space typography and section styling live in `app/space-theme.css`, with self-hosted Barlow, Barlow Condensed and Space Mono fonts.
 
 ## Deploy to Vercel
 
@@ -44,8 +46,8 @@ The website includes an owner-private Sites preview. Its identity is stored in `
 
 ## Content provenance
 
-Education, awards, skills and volunteering follow the supplied résumé. Project features were checked against the public SpaceIntel and Pause-Pay repositories. The PausePay README documents 39 backend tests. That project’s backend test suite was inspected as source and was not executed as part of this portfolio build.
+Education, awards and skills follow the supplied résumé. Project content was reviewed against SpaceIntel, Pause-Pay, LexVaultAI, both BVRIT Hub repositories and the webOS launcher. PausePay is attributed to the TechSurge team, with Abhinav’s dashboard and mobile-simulation contributions identified through commit history. The PausePay README documents 39 backend tests. That project’s backend test suite was inspected as source and was not executed as part of this portfolio build.
 
 All project demonstrations use clearly labeled illustrative data. The interfaces show conceptual workflows. They make no requests to the underlying research or payment applications.
 
-Motion respects the system’s reduced-motion preference. The hero has a static mobile fallback and a pause control on desktop. Native scrolling, browser focus behavior and semantic HTML remain available.
+Motion respects the system’s reduced-motion preference. Background stars remain static under reduced motion. The character uses a centered face on touch screens and under reduced motion. Native scrolling, browser focus behavior and semantic HTML remain available. The About section uses typography. A real portrait can be added when supplied.

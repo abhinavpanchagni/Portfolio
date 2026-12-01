@@ -20,6 +20,67 @@ export type Project = {
   };
 };
 
+export const repositoryProjects = [
+  {
+    name: "LexVaultAI",
+    category: "AI / evidence analysis",
+    summary:
+      "An evidence-review prototype for Indian litigation, bringing document and audio processing into one workspace.",
+    features: [
+      "Tesseract document OCR",
+      "Whisper audio transcription",
+      "JWT gateway and modular services",
+    ],
+    stack: ["Python", "FastAPI", "React", "Vite", "Tesseract", "Whisper"],
+    links: [
+      {
+        label: "Repository",
+        url: "https://github.com/abhinavpanchagni/LexVaultAI",
+      },
+    ],
+  },
+  {
+    name: "BVRIT Hub",
+    category: "Web / student community",
+    summary:
+      "A student initiative connecting academic resources, shared workspaces and semester learning material.",
+    features: [
+      "Team resources and task tracking",
+      "Notes, labs and previous papers",
+      "Bookmarks and learning progress",
+    ],
+    stack: ["Next.js", "TypeScript", "Supabase"],
+    links: [
+      {
+        label: "Web",
+        url: "https://github.com/abhinavpanchagni/bvrit-hub-web",
+      },
+      {
+        label: "Companion app",
+        url: "https://github.com/abhinavpanchagni/bvrit-hub-app",
+      },
+    ],
+  },
+  {
+    name: "Cinema Comes Home",
+    category: "TV / connected systems",
+    summary:
+      "A custom LG webOS launcher designed around TV remote navigation and a configurable application dock.",
+    features: [
+      "Remote-first navigation",
+      "Reorderable app dock and Luna launch API",
+      "Python and WebSocket device sync",
+    ],
+    stack: ["JavaScript", "CSS", "Python", "WebSockets", "webOS"],
+    links: [
+      {
+        label: "Repository",
+        url: "https://github.com/abhinavpanchagni/webos-vibehack-Qned",
+      },
+    ],
+  },
+];
+
 export const projects: Project[] = [
   {
     slug: "spaceintel",
@@ -31,7 +92,7 @@ export const projects: Project[] = [
     problem:
       "Mission documents use specialist terminology. A question can describe the right concept without sharing the exact words of the passage that answers it.",
     approach:
-      "SpaceIntel pairs BM25 keyword search with vector retrieval, then reranks the candidate passages before passing context to the language model. A FastAPI backend streams the answer and its sources to the interface.",
+      "SpaceIntel combines BM25 and dense retrieval with reciprocal rank fusion, then contextually reranks the candidate passages. FastAPI streams the answer and its sources over WebSockets, with JWT authentication, caching and per-user rate limits.",
     verification:
       "The streaming route ties JWT authentication, per-user rate limits and cached responses into the retrieval path. The repository shows where each check happens and how the response carries its sources.",
     features: [
@@ -89,11 +150,11 @@ export const projects: Project[] = [
     subtitle: "Context-aware payment security system",
     category: "Security & machine learning",
     summary:
-      "A fraud-prevention prototype that checks a payment against the conversation that prompted it.",
+      "A team-built fraud-prevention prototype that checks a payment against the conversation that prompted it.",
     problem:
       "A payment request can look ordinary in isolation. A preceding message may reveal an unfamiliar payee, pressure to act quickly or another reason to pause.",
     approach:
-      "Modular FastAPI endpoints analyze messages and correlate them with a payment identifier. The system evaluates contextual signals and returns a security alert with the evidence behind its assessment.",
+      "Modular FastAPI endpoints correlate normalized payee identifiers, payment amounts and recent messages to surface contextual risk. My work includes the dashboard and mobile payment simulation within the TechSurge team project.",
     verification:
       "The project documents 39 backend tests, including an end-to-end check from message analysis to payment evaluation. The API tests also cover unknown payees, duplicate requests and recorded decisions.",
     features: [

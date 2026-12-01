@@ -9,7 +9,6 @@ import {
   Blocks,
   Braces,
   ChevronDown,
-  Code2,
   Cpu,
   Database,
   Github,
@@ -22,19 +21,13 @@ import {
   Users,
   Wrench,
 } from "lucide-react";
-import { CopyEmail } from "@/components/ContactActions";
 import { MagneticLink } from "@/components/MagneticLink";
-import NetworkFigure from "@/components/NetworkFigure";
+import { OrbitalHero } from "@/components/OrbitalHero";
+import { ContactSection } from "@/components/ContactSection";
 import { ProjectDemo } from "@/components/ProjectDemo";
 import { SectionLabel } from "@/components/SectionLabel";
-import {
-  awards,
-  education,
-  profile,
-  skills,
-  volunteering,
-} from "@/data/portfolio";
-import { projects } from "@/data/projects";
+import { awards, education, profile, skills } from "@/data/portfolio";
+import { projects, repositoryProjects } from "@/data/projects";
 
 const focusIcons = [Layers3, Network, Blocks, ShieldCheck];
 const skillIcons = [Braces, Blocks, Globe2, Database, Wrench, Cpu, Users];
@@ -52,7 +45,7 @@ export default function Home() {
                 <i />
                 <i />
               </span>
-              Engineering portfolio <b>/</b> {profile.edition}
+              {profile.name} <b>/</b> Engineering portfolio
             </div>
             <h1 id="hero-title" aria-label={profile.headline.join(" ")}>
               {profile.headline.map((word, index) => (
@@ -61,7 +54,7 @@ export default function Home() {
                   key={word}
                   aria-hidden="true"
                 >
-                  {index === 1 ? <em>{word}</em> : <span>{word}</span>}
+                  {index === 0 ? <span>{word}</span> : <em>{word}</em>}
                 </span>
               ))}
             </h1>
@@ -86,9 +79,7 @@ export default function Home() {
               </a>
             </div>
           </div>
-          <div className="hero-figure">
-            <NetworkFigure />
-          </div>
+          <OrbitalHero />
         </div>
         <div className="hero-foot shell">
           <a href="#about">
@@ -136,7 +127,7 @@ export default function Home() {
         aria-labelledby="work-title"
       >
         <div className="shell">
-          <SectionLabel>Project index</SectionLabel>
+          <SectionLabel>Built & explored</SectionLabel>
           <h2 id="work-title">
             Selected <em>work.</em>
           </h2>
@@ -152,11 +143,7 @@ export default function Home() {
                 <h3>{project.name}</h3>
                 <p className="project-subtitle">{project.subtitle}</p>
                 <p>{project.summary}</p>
-                <p className="implementation">
-                  {i === 0
-                    ? "Hybrid retrieval combines BM25 and vector search. Reranking brings the strongest passages into a source-grounded answer."
-                    : "Modular APIs correlate payment identifiers with earlier messages and surface the evidence behind each alert."}
-                </p>
+                <p className="implementation">{project.approach}</p>
                 <ul className="tags">
                   {project.stack.map((tech) => (
                     <li key={tech}>{tech}</li>
@@ -186,6 +173,57 @@ export default function Home() {
               </div>
             </article>
           ))}
+          <div className="repository-section">
+            <div className="repository-heading">
+              <h3>
+                More from the <em>launchpad.</em>
+              </h3>
+              <a
+                href={profile.github + "?tab=repositories"}
+                target="_blank"
+                rel="noreferrer"
+              >
+                All repositories <Github size={16} />
+              </a>
+            </div>
+            <div className="repository-grid">
+              {repositoryProjects.map((project) => (
+                <article
+                  key={project.name}
+                  className="repository-card"
+                  data-reveal
+                >
+                  <span className="mono">{project.category}</span>
+                  <h4>{project.name}</h4>
+                  <p>{project.summary}</p>
+                  <ul className="repository-features">
+                    {project.features.map((feature) => (
+                      <li key={feature}>{feature}</li>
+                    ))}
+                  </ul>
+                  <ul className="tags">
+                    {project.stack.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                  <div className="repository-links">
+                    {project.links.map((link) => (
+                      <a
+                        key={link.url}
+                        href={link.url}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        <Github size={15} />
+                        {link.label}
+                        <ArrowUpRight size={14} />
+                      </a>
+                    ))}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
       <section
@@ -290,62 +328,7 @@ export default function Home() {
           ))}
         </div>
       </section>
-      <section
-        id="volunteering"
-        className="shell volunteer split-section"
-        aria-labelledby="volunteer-title"
-      >
-        <div>
-          <SectionLabel>Community</SectionLabel>
-          <h2 id="volunteer-title">
-            Volunteering<em>.</em>
-          </h2>
-        </div>
-        <article data-reveal>
-          <span className="mono">{volunteering.role}</span>
-          <h3>{volunteering.title}</h3>
-          <p>{volunteering.text}</p>
-        </article>
-      </section>
-      <section
-        className="contact section-pad"
-        id="contact"
-        aria-labelledby="contact-title"
-      >
-        <div className="shell">
-          <SectionLabel>Contact</SectionLabel>
-          <h2 id="contact-title">
-            Let’s build something
-            <br />
-            <em>meaningful.</em>
-          </h2>
-          <p>{profile.contact}</p>
-          <div className="email-row">
-            <a href={"mailto:" + profile.email}>
-              {profile.email}
-              <ArrowUpRight />
-            </a>
-            <CopyEmail />
-          </div>
-          <div className="contact-links">
-            <a href={profile.github} target="_blank" rel="noreferrer">
-              <Code2 />
-              GitHub
-              <ArrowUpRight />
-            </a>
-            <a href={profile.resume} download>
-              <ArrowDownToLine />
-              Download résumé
-            </a>
-            {profile.linkedin && (
-              <a href={profile.linkedin} target="_blank" rel="noreferrer">
-                LinkedIn
-                <ArrowUpRight />
-              </a>
-            )}
-          </div>
-        </div>
-      </section>
+      <ContactSection />
     </main>
   );
 }

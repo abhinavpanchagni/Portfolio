@@ -62,7 +62,9 @@ test("project interactions and case study links", async ({ page }) => {
   });
   await demo.getByRole("button", { name: "Alert", exact: true }).click();
   await expect(demo.getByText(/Review before paying/)).toBeVisible();
-  await page.getByRole("link", { name: "View case study for PausePay" }).click();
+  await page
+    .getByRole("link", { name: "View case study for PausePay" })
+    .click();
   await expect(
     page.getByRole("heading", { name: "Backend verification" }),
   ).toBeVisible();
@@ -83,7 +85,7 @@ test("resume, metadata, sitemap and assets are served", async ({ request }) => {
     "/robots.txt",
     "/social-preview.png",
     "/icon.svg",
-    "/art/neural-field.svg",
+    "/art/spaceintel.svg",
     "/projects/spaceintel/",
     "/projects/pausepay/",
   ]) {
@@ -108,3 +110,49 @@ for (const route of ["/", "/projects/spaceintel/", "/projects/pausepay/"]) {
     expect(scan.violations).toEqual([]);
   });
 }
+
+test("astronaut follows the pointer and star motion can be paused", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Pause starfield animation" }).click();
+  await expect(
+    page.getByRole("button", { name: "Play starfield animation" }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await page.mouse.move(1200, 250);
+  await expect
+    .poll(async () =>
+      page
+        .locator(".orbital-scene")
+        .evaluate((el) => el.style.getPropertyValue("--look-x")),
+    )
+    .not.toBe("");
+  const lookRight = await page
+    .locator(".orbital-scene")
+    .evaluate((el) => el.style.getPropertyValue("--look-x"));
+  await page.mouse.move(100, 650);
+  await expect
+    .poll(async () =>
+      page
+        .locator(".orbital-scene")
+        .evaluate((el) => el.style.getPropertyValue("--look-x")),
+    )
+    .not.toBe(lookRight);
+  await expect(page.locator("#about img")).toHaveCount(0);
+  await expect(page.locator("#experience, #volunteering")).toHaveCount(0);
+});
+
+test("additional GitHub projects and contact actions", async ({ page }) => {
+  await page.goto("/");
+  for (const name of ["LexVaultAI", "BVRIT Hub", "Cinema Comes Home"]) {
+    await expect(
+      page.getByRole("heading", { name, exact: true }),
+    ).toBeVisible();
+  }
+  await expect(
+    page.getByRole("link", { name: "Start a conversation" }),
+  ).toHaveAttribute("href", "mailto:panchagnulaabhinav@gmail.com");
+  await expect(page.locator(".repository-card")).toHaveCount(3);
+});
