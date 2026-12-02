@@ -1,0 +1,24 @@
+﻿.orbit-cursor,.scroll-astronaut {position:fixed;pointer-events:none;z-index:42}
+.orbit-cursor {top:0;left:0;opacity:0}
+.orbit-cursor[data-visible] {opacity:1}
+.orbit-cursor i {display:block;position:absolute;width:24px;height:24px;left:-12px;top:-12px;border:1px solid #8bdde7a8;border-radius:50%;transition:scale .2s}
+.orbit-cursor i::after {content:"";position:absolute;top:0;left:3px;width:4px;height:4px;background:#c9ffff;border-radius:50%;box-shadow:0 0 5px #84e4ed}
+.orbit-cursor[data-target] i {scale:1.45;border-style:dashed}
+.scroll-astronaut {bottom:max(5px,env(safe-area-inset-bottom));left:12px;width:40px;height:46px;filter:drop-shadow(0 2px 4px #000a)}
+.scroll-astronaut svg {width:100%;height:100%}
+.scroll-astronaut[data-direction=back] svg {transform:scaleX(-1)}
+.scroll-astronaut span {position:absolute;left:90%;bottom:65%;width:max-content;max-width:min(185px,36vw);padding:6px 10px;border-radius:9px 9px 9px 1px;border:1px solid #59818d;background:#071118ed;color:#d8f7fc;font:12px/1.4 var(--font-sans),sans-serif;opacity:0;transition:opacity .2s}
+.scroll-astronaut[data-side=left] span {left:auto;right:90%;border-radius:9px 9px 1px}
+.scroll-astronaut[data-speaking] span {opacity:1;animation:guide-note 5s both}
+@keyframes guide-note {0%,100%{opacity:0}8%,90%{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+.scroll-astronaut[data-running] .suit-leg,.scroll-astronaut[data-running] .suit-arm {transform-box:fill-box;transform-origin:50% 0;animation:guide-stride .26s ease-in-out infinite alternate}
+.scroll-astronaut[data-running] .rear {animation-direction:alternate-reverse}
+@keyframes guide-stride {from{transform:rotate(-28deg)}to{transform:rotate(26deg)}}
+@supports (animation-timeline:view()) {
+:is(.case-prose section,.repository-card,#skills article,.project-story,.award,.section-label) {animation:guide-arrival linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
+@keyframes guide-arrival {from{translate:0 18px;opacity:.72}to{translate:0 0;opacity:1}}
+}
+}
+@media (hover:none),(prefers-reduced-motion:reduce){.orbit-cursor{display:none}}
+@media(max-width:650px){.scroll-astronaut{width:30px;height:35px}}

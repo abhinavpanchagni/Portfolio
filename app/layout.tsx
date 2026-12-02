@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { ScrollGuide } from "@/components/ScrollGuide";
 import { MotionLayer } from "@/components/MotionLayer";
 import { Starfield } from "@/components/Starfield";
 import { profile } from "@/data/portfolio";
@@ -86,6 +87,7 @@ export default function RootLayout({
         {children}
         <Footer />
         <MotionLayer />
+        <ScrollGuide />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
