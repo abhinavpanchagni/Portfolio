@@ -32,13 +32,7 @@ export default function Home() {
         <div className="shell hero-body">
           <div className="hero-copy">
             <p className="hero-salutation">Hi, this is</p>
-            <h1 id="hero-title" aria-label={profile.name}>
-              <span className="name-track" aria-hidden="true">
-                {[0, 1, 2, 3].map(copy => (
-                  <span key={copy}>{profile.name}<span className="name-dash"> ? </span></span>
-                ))}
-              </span>
-            </h1>
+            <h1 id="hero-title">{profile.name}</h1>
             <p className="intro">{profile.introduction}</p>
             <div className="hero-actions flex flex-wrap items-center">
               <MagneticLink />

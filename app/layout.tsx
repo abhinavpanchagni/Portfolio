@@ -12,13 +12,13 @@ import "./globals.css";
 import "./space-theme.css";
 
 const sans = localFont({
-  src: "../node_modules/@fontsource/barlow/files/barlow-latin-400-normal.woff2",
+  src: "../node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-400-normal.woff2",
   variable: "--font-sans",
   weight: "400",
   display: "swap",
 });
 const serif = localFont({
-  src: "../node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-600-normal.woff2",
+  src: "../node_modules/@fontsource/chakra-petch/files/chakra-petch-latin-600-normal.woff2",
   variable: "--font-serif",
   weight: "600",
   display: "swap",
