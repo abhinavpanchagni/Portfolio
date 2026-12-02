@@ -1317,9 +1317,25 @@ h2 {
 .portrait-orbit img {display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
 .portrait-orbit::before {content:"";position:absolute;inset:-10px;border-radius:50%;border:1px solid #69b4c85c;border-top-color:#bcf4ff;border-bottom-style:dashed;animation:portrait-spin 34s linear infinite}
 @keyframes portrait-spin {to{transform:rotate(360deg)}}
-.welcome-screen {position:fixed;inset:0;z-index:150;background:black;color:#efffff;display:grid;place-items:center;pointer-events:none;animation:welcome-reveal .75s cubic-bezier(.65,0,.22,1) 2.16s forwards}
-.welcome-screen span {position:absolute;opacity:0;font:500 clamp(42px,7vw,88px)/1.5 var(--font-sans),sans-serif;animation:welcome-word .36s ease both}
-@keyframes welcome-word {0%,100%{opacity:0}15%,85%{opacity:1}}
-@keyframes welcome-reveal {from{clip-path:ellipse(150% 150% at 50% 0)}99%{opacity:1}to{clip-path:ellipse(100% 0% at 50% 0);opacity:0;visibility:hidden}}
+.welcome-screen {
+  position: fixed; inset: 0; z-index: 150; display: grid; place-items: center;
+  background: #000; color: #fffaf5; pointer-events: none;
+  animation: welcome-reveal .72s cubic-bezier(.7,0,.25,1) var(--total) forwards;
+}
+.welcome-greeting {grid-area: 1 / 1; opacity: 0; animation: welcome-word 1s linear var(--offset) both}
+.welcome-greeting svg {height: clamp(82px,13vw,132px); width: auto; max-width: 82vw; overflow: visible}
+.welcome-greeting path {
+  stroke-dasharray: 1; stroke-dashoffset: 1;
+  animation: pen-draw calc(660ms * var(--length)) linear calc(var(--offset) + 660ms * var(--start)) forwards;
+}
+.welcome-greeting span {
+  display: block; font: 400 clamp(46px,8vw,86px)/1.6 cursive;
+  mask-image: linear-gradient(90deg,black 46%,transparent 51%);
+  mask-size: 220% 100%; animation: ink-reveal .66s ease-out var(--offset) both;
+}
+@keyframes pen-draw {to {stroke-dashoffset: 0}}
+@keyframes ink-reveal {from {mask-position: 100% 0} to {mask-position: 0 0}}
+@keyframes welcome-word {0% {opacity:0} 4%,83% {opacity:1} 100% {opacity:0}}
+@keyframes welcome-reveal {from {transform:translateY(0)} to {transform:translateY(-100%);visibility:hidden}}
 body:focus-within .welcome-screen {visibility:hidden}
 @media(prefers-reduced-motion:reduce){.welcome-screen{display:none}}
