@@ -31,16 +31,13 @@ export default function Home() {
       <section className="hero" id="top" aria-labelledby="hero-title">
         <div className="shell hero-body">
           <div className="hero-copy">
-            <h1 id="hero-title" aria-label={profile.headline.join(" ")}>
-              {profile.headline.map((word, index) => (
-                <span
-                  className={"mask line-" + index}
-                  key={word}
-                  aria-hidden="true"
-                >
-                  {index === 0 ? <span>{word}</span> : <em>{word}</em>}
-                </span>
-              ))}
+            <p className="hero-salutation">Hi, this is</p>
+            <h1 id="hero-title" aria-label={profile.name}>
+              <span className="name-track" aria-hidden="true">
+                {[0, 1, 2, 3].map(copy => (
+                  <span key={copy}>{profile.name}<span className="name-dash"> ? </span></span>
+                ))}
+              </span>
             </h1>
             <p className="intro">{profile.introduction}</p>
             <div className="hero-actions flex flex-wrap items-center">

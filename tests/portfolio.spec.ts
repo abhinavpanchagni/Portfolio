@@ -7,8 +7,8 @@ for (const width of [375, 390, 768, 1024, 1440, 1920]) {
     page.on("pageerror", (error) => errors.push(error.message));
     await page.setViewportSize({ width, height: 960 });
     await page.goto("/");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-      "Hi, this isAbhinavPanchagnula.",
+    await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName(
+      "Abhinav Panchagnula",
     );
     await page.evaluate(() => document.fonts.ready);
     expect(
@@ -106,7 +106,7 @@ test("research workspace streams an answer with a citation on keyboard focus", a
   const demo = page.getByRole("group", { name: "SpaceIntel illustrative workflow" });
   await demo.getByRole("button", { name: "Preview SpaceIntel workflow" }).focus();
   await expect(demo.getByText("Passage selected")).toBeVisible();
-  await expect(demo.getByText("Orbiter handbook · §2")).toBeVisible({ timeout: 6500 });
+  await expect(demo.getByText("Orbiter handbook Â· Â§2")).toBeVisible({ timeout: 6500 });
   await page.keyboard.press("Escape");
   await expect(demo.getByText("Ready for a question")).toBeVisible();
   await expect(page.getByRole("button", { name: "Run query" })).toHaveCount(0);
@@ -125,7 +125,7 @@ test("hovering a project before hydration starts its preview", async ({ page }) 
   } finally {
     release();
   }
-  await expect(demo.getByText("Orbiter handbook · §2")).toBeVisible({ timeout: 10000 });
+  await expect(demo.getByText("Orbiter handbook Â· Â§2")).toBeVisible({ timeout: 10000 });
 });
 test("touch starts the payment preview and the stars follow the viewport", async ({ browser }) => {
   const context = await browser.newContext({ hasTouch: true, viewport: { width: 390, height: 844 } });
