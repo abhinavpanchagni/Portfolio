@@ -1,4 +1,4 @@
-﻿.orbit-cursor,.scroll-astronaut {position:fixed;pointer-events:none;z-index:42}
+ï»¿.orbit-cursor,.scroll-astronaut {position:fixed;pointer-events:none;z-index:42}
 .orbit-cursor {top:0;left:0;opacity:0}
 .orbit-cursor[data-visible] {opacity:1}
 .orbit-cursor i {display:block;position:absolute;width:24px;height:24px;left:-12px;top:-12px;border:1px solid #8bdde7a8;border-radius:50%;transition:scale .2s}
@@ -15,9 +15,14 @@
 .scroll-astronaut[data-running] .suit-leg,.scroll-astronaut[data-running] .suit-arm {transform-box:fill-box;transform-origin:50% 0;animation:guide-stride .26s ease-in-out infinite alternate}
 .scroll-astronaut[data-running] .rear {animation-direction:alternate-reverse}
 @keyframes guide-stride {from{transform:rotate(-28deg)}to{transform:rotate(26deg)}}
-@supports (animation-timeline:view()) {
-:is(.case-prose section,.repository-card,#skills article,.project-story,.award,.section-label) {animation:guide-arrival linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
-@keyframes guide-arrival {from{translate:0 18px;opacity:.72}to{translate:0 0;opacity:1}}
+[data-scroll-reveal="waiting"] {opacity:0}
+[data-scroll-reveal="visible"] {animation:component-arrival .68s cubic-bezier(.2,.75,.25,1) backwards}
+:is(.repository-grid,#skills,.award-list) article:nth-child(3n + 2)[data-scroll-reveal="visible"] {animation-delay:75ms}
+:is(.repository-grid,#skills,.award-list) article:nth-child(3n)[data-scroll-reveal="visible"] {animation-delay:150ms}
+[data-scroll-reveal]:focus-within {opacity:1;animation:none}
+@keyframes component-arrival {
+  from {opacity:0;translate:0 32px}
+  to {opacity:1;translate:0 0}
 }
 }
 @media (hover:none),(prefers-reduced-motion:reduce){.orbit-cursor{display:none}}
