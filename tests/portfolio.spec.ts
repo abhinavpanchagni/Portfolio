@@ -29,7 +29,7 @@ for (const width of [375, 390, 768, 1024, 1440, 1920]) {
 }
 test("mobile navigation and menu focus", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/");
+  await page.goto("/#about");
   await page.getByRole("button", { name: "Open navigation menu" }).click();
   const dialog = page.getByRole("dialog");
   await expect(dialog).toBeVisible();
@@ -205,14 +205,14 @@ test("additional GitHub projects and contact actions", async ({ page }) => {
   await expect(page.locator(".repository-card")).toHaveCount(3);
 });
 
-test("journey opens on the shared computer and leads into the portfolio", async ({ page }) => {
+test("lantern encounter leads through six scenes and dissolves into the portfolio", async ({ page }) => {
   await page.goto("/");
   const story = page.getByRole("region", { name: "Abhinav's journey" });
-  for (const title of ["A borrowed keyboard", "Something worth building", "My first solo build", "A reason to pause"]) {
+  for (const title of ["A light on the road", "A borrowed spark", "Build for the crossing", "Inside the mechanism", "Before we send the light"]) {
     await expect(story.getByRole("heading", { name: title })).toBeVisible();
     await story.getByRole("button", { name: "Next memory" }).click();
   }
-  await expect(story.getByRole("heading", { name: "What I want to make" })).toBeVisible();
-  await story.getByRole("link", { name: "Continue to portfolio" }).click();
-  await expect(page).toHaveURL(/#top$/);
+  await expect(story.getByRole("heading", { name: "A way home" })).toBeVisible();
+  await story.getByRole("button", { name: "Follow the light" }).click();
+  await expect(page.locator("#hero-title")).toBeInViewport();
 });
