@@ -1,3 +1,4 @@
+import { Journey } from "@/components/Journey";
 import Link from "next/link";
 import {
   ArrowDown,
@@ -28,6 +29,7 @@ const focusIcons = [Layers3, Network, Blocks, ShieldCheck];
 export default function Home() {
   return (
     <main id="main">
+      <Journey />
       <section className="hero" id="top" aria-labelledby="hero-title">
         <div className="shell hero-body">
           <div className="hero-copy">

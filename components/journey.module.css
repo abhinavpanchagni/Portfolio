@@ -1,0 +1,22 @@
+﻿.journey {height:320svh;position:relative}
+.stage {position:sticky;top:0;height:100svh;display:grid;place-items:center;padding:84px 20px 24px}
+.frame {width:min(850px,100%);border:1px solid #334452;border-radius:10px;background:linear-gradient(155deg,#10202bf5,#080d16ed 60%);overflow:hidden}
+.top,.controls {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px clamp(14px,4vw,36px);font:11px/1.5 var(--font-mono),monospace}
+.top {border-bottom:1px solid #283946}
+.top a {color:#c1d3db}
+.scene {animation:arrive .42s ease-out both}
+.art {width:100%;height:clamp(110px,27svh,240px);display:block;background:radial-gradient(ellipse at 65% 100%,#294151,transparent 70%)}
+.copy {padding:clamp(14px,3svh,28px) clamp(16px,5vw,44px) 0;min-height:175px}
+.copy h2 {font:600 clamp(24px,4.5vw,48px)/1.07 var(--font-serif),sans-serif;color:#eef6fa;text-transform:none}
+.copy p {max-width:72ch;font-size:clamp(14px,1.45vw,18px);line-height:1.55;margin-top:12px;color:#c8d8df}
+.controls {color:#a8bdc8}
+.controls span,.controls div {display:flex;align-items:center;gap:8px}
+.controls button,.controls a {display:grid;place-items:center;width:38px;height:38px;color:#e4f4f8;border:1px solid #536773;border-radius:50%;background:#92d3dd0c}
+.controls button:disabled {opacity:.32}
+.progress {height:2px;background:#26343c}
+.progress i {display:block;height:100%;background:currentColor;transition:width .4s}
+.walker {animation:step-in .5s ease-out both}
+@keyframes arrive {from {opacity:.5;translate:10px 0}}
+@keyframes step-in {from {transform:translate(-17px,-2px)} 55% {transform:translate(-7px,1px)}}
+@media(max-height:580px){.art{height:65px}.stage{padding:65px 12px 5px}.copy{min-height:0;padding-top:8px}.copy h2{font-size:22px}.copy p{font-size:13px;margin-top:5px}.top,.controls{padding-block:4px}}
+@media(prefers-reduced-motion:reduce){.scene,.walker{animation:none}.progress i{transition:none}}
