@@ -31,15 +31,6 @@ export default function Home() {
       <section className="hero" id="top" aria-labelledby="hero-title">
         <div className="shell hero-body">
           <div className="hero-copy">
-            <div className="hero-eyebrow">
-              <span className="signal-bars" aria-hidden="true">
-                <i />
-                <i />
-                <i />
-                <i />
-              </span>
-              {profile.name} <b>/</b> Engineering portfolio
-            </div>
             <h1 id="hero-title" aria-label={profile.headline.join(" ")}>
               {profile.headline.map((word, index) => (
                 <span

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { Welcome } from "@/components/Welcome";
 import { ScrollGuide } from "@/components/ScrollGuide";
 import { MotionLayer } from "@/components/MotionLayer";
 import { Starfield } from "@/components/Starfield";
@@ -79,6 +80,7 @@ export default function RootLayout({
       className={[sans.variable, serif.variable, mono.variable].join(" ")}
     >
       <body>
+        <Welcome />
         <Starfield />
         <a className="skip-link" href="#main">
           Skip to content

@@ -8,7 +8,7 @@ for (const width of [375, 390, 768, 1024, 1440, 1920]) {
     await page.setViewportSize({ width, height: 960 });
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-      "Engineeringintelligentsystems.",
+      "Hi, this isAbhinavPanchagnula.",
     );
     await page.evaluate(() => document.fonts.ready);
     expect(
@@ -173,7 +173,7 @@ for (const route of ["/", "/projects/spaceintel/", "/projects/pausepay/"]) {
   });
 }
 
-test("astronaut follows the pointer and star motion runs automatically", async ({
+test("portrait appears and star motion runs automatically", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
@@ -187,25 +187,7 @@ test("astronaut follows the pointer and star motion runs automatically", async (
     await expect(stars).toHaveCSS("animation-iteration-count", "infinite");
     await expect(stars).toHaveCSS("animation-play-state", "running");
   }
-  await page.mouse.move(1200, 250);
-  await expect
-    .poll(async () =>
-      page
-        .locator(".orbital-scene")
-        .evaluate((el) => el.style.getPropertyValue("--look-x")),
-    )
-    .not.toBe("");
-  const lookRight = await page
-    .locator(".orbital-scene")
-    .evaluate((el) => el.style.getPropertyValue("--look-x"));
-  await page.mouse.move(100, 650);
-  await expect
-    .poll(async () =>
-      page
-        .locator(".orbital-scene")
-        .evaluate((el) => el.style.getPropertyValue("--look-x")),
-    )
-    .not.toBe(lookRight);
+  await expect(page.getByAltText("Abhinav Panchagnula")).toBeVisible();
   await expect(page.locator("#about img")).toHaveCount(0);
   await expect(page.locator("#experience, #volunteering")).toHaveCount(0);
 });

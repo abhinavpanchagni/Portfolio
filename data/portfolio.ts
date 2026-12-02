@@ -9,9 +9,9 @@ export const profile = {
   edition: "2026",
   resume: "/resume/Abhinav-Panchagnula-Resume.pdf",
   role: "Software Engineering · Backend Development · AI & ML",
-  headline: ["Engineering", "intelligent", "systems."],
+  headline: ["Hi, this is", "Abhinav", "Panchagnula."],
   introduction:
-    "I'm Abhinav, a Computer Science student building intelligent applications, reliable backend systems, and meaningful digital experiences.",
+    "I build the backend systems that turn questions into answers.",
   about: [
     "I’m a Computer Science and Engineering student at B V Raju Institute of Technology. I’m especially interested in what happens after a request leaves the interface.",
     "How does a system retrieve the right passage? Which signals make a payment suspicious? Those questions have led me to build APIs, work with search and machine learning, and test how the pieces behave together.",
