@@ -1327,7 +1327,7 @@ h2 {
 .welcome-screen {
   position: fixed; inset: 0; z-index: 150; display: grid; place-items: center;
   background: #000; color: #fffaf5; pointer-events: none;
-  animation: welcome-reveal .3s ease-in-out var(--total) forwards;
+  animation: welcome-reveal .85s cubic-bezier(.42,0,.32,1) var(--total) forwards;
 }
 .welcome-greeting {
   grid-area: 1 / 1;
@@ -1339,6 +1339,8 @@ h2 {
 .welcome-greeting:lang(hi) {font-family: "Nirmala UI", "Kohinoor Devanagari", "Noto Sans Devanagari", sans-serif}
 .welcome-greeting:lang(ja) {font-family: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif}
 @keyframes welcome-word {0%,100% {opacity:0} 20%,78% {opacity:1}}
+.welcome-greeting:last-child {animation-name: welcome-last-word}
+@keyframes welcome-last-word {0% {opacity:0} 20%,100% {opacity:1}}
 @keyframes welcome-reveal {from {opacity:1} to {opacity:0;visibility:hidden}}
 body:focus-within .welcome-screen {visibility:hidden}
 @media(prefers-reduced-motion:reduce){.welcome-screen{display:none}}
