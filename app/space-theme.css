@@ -1320,22 +1320,18 @@ h2 {
 .welcome-screen {
   position: fixed; inset: 0; z-index: 150; display: grid; place-items: center;
   background: #000; color: #fffaf5; pointer-events: none;
-  animation: welcome-reveal .72s cubic-bezier(.7,0,.25,1) var(--total) forwards;
+  animation: welcome-reveal 1s ease-in-out var(--total) forwards;
 }
-.welcome-greeting {grid-area: 1 / 1; opacity: 0; animation: welcome-word 1s linear var(--offset) both}
-.welcome-greeting svg {height: clamp(82px,13vw,132px); width: auto; max-width: 82vw; overflow: visible}
-.welcome-greeting path {
-  stroke-dasharray: 1; stroke-dashoffset: 1;
-  animation: pen-draw calc(660ms * var(--length)) linear calc(var(--offset) + 660ms * var(--start)) forwards;
+.welcome-greeting {
+  grid-area: 1 / 1;
+  font: 400 clamp(44px, 7vw, 76px)/1.5 system-ui, sans-serif;
+  opacity: 0;
+  animation: welcome-word 1s ease-in-out var(--offset) both;
 }
-.welcome-greeting span {
-  display: block; font: 400 clamp(46px,8vw,86px)/1.6 cursive;
-  mask-image: linear-gradient(90deg,black 46%,transparent 51%);
-  mask-size: 220% 100%; animation: ink-reveal .66s ease-out var(--offset) both;
-}
-@keyframes pen-draw {to {stroke-dashoffset: 0}}
-@keyframes ink-reveal {from {mask-position: 100% 0} to {mask-position: 0 0}}
-@keyframes welcome-word {0% {opacity:0} 4%,83% {opacity:1} 100% {opacity:0}}
-@keyframes welcome-reveal {from {transform:translateY(0)} to {transform:translateY(-100%);visibility:hidden}}
+.welcome-greeting:lang(te) {font-family: "Nirmala UI", "Telugu Sangam MN", "Noto Sans Telugu", sans-serif}
+.welcome-greeting:lang(hi) {font-family: "Nirmala UI", "Kohinoor Devanagari", "Noto Sans Devanagari", sans-serif}
+.welcome-greeting:lang(ja) {font-family: "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif}
+@keyframes welcome-word {0%,100% {opacity:0} 20%,78% {opacity:1}}
+@keyframes welcome-reveal {from {opacity:1} to {opacity:0;visibility:hidden}}
 body:focus-within .welcome-screen {visibility:hidden}
 @media(prefers-reduced-motion:reduce){.welcome-screen{display:none}}
