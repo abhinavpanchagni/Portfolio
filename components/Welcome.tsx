@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 
-const greetingMs = 600;
+const greetingMs = 300;
 
 const greetings = [
   ["en", "hello"], ["te", "నమస్కారం"], ["es", "hola"],
