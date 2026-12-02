@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import "./scroll-guide.css";
 
 const notes: Record<string, string> = {
-  journey: "Scroll to follow my journey.",
   top: "Suit up. Let's explore!",
   about: "Meet the engineer behind the helmet.",
   work: "Hover over a project to see it work.",

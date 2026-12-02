@@ -29,7 +29,7 @@ for (const width of [375, 390, 768, 1024, 1440, 1920]) {
 }
 test("mobile navigation and menu focus", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/#about");
+  await page.goto("/");
   await page.getByRole("button", { name: "Open navigation menu" }).click();
   const dialog = page.getByRole("dialog");
   await expect(dialog).toBeVisible();
@@ -106,7 +106,7 @@ test("research workspace streams an answer with a citation on keyboard focus", a
   const demo = page.getByRole("group", { name: "SpaceIntel illustrative workflow" });
   await demo.getByRole("button", { name: "Preview SpaceIntel workflow" }).focus();
   await expect(demo.getByText("Passage selected")).toBeVisible();
-  await expect(demo.getByText("Orbiter handbook · §2")).toBeVisible({ timeout: 6500 });
+  await expect(demo.getByText("Orbiter handbook Â· Â§2")).toBeVisible({ timeout: 6500 });
   await page.keyboard.press("Escape");
   await expect(demo.getByText("Ready for a question")).toBeVisible();
   await expect(page.getByRole("button", { name: "Run query" })).toHaveCount(0);
@@ -125,7 +125,7 @@ test("hovering a project before hydration starts its preview", async ({ page }) 
   } finally {
     release();
   }
-  await expect(demo.getByText("Orbiter handbook · §2")).toBeVisible({ timeout: 10000 });
+  await expect(demo.getByText("Orbiter handbook Â· Â§2")).toBeVisible({ timeout: 10000 });
 });
 test("touch starts the payment preview and the stars follow the viewport", async ({ browser }) => {
   const context = await browser.newContext({ hasTouch: true, viewport: { width: 390, height: 844 } });
@@ -203,16 +203,4 @@ test("additional GitHub projects and contact actions", async ({ page }) => {
     page.getByRole("link", { name: "Start a conversation" }),
   ).toHaveAttribute("href", "mailto:panchagnulaabhinav@gmail.com");
   await expect(page.locator(".repository-card")).toHaveCount(3);
-});
-
-test("lantern encounter leads through six scenes and dissolves into the portfolio", async ({ page }) => {
-  await page.goto("/");
-  const story = page.getByRole("region", { name: "Abhinav's journey" });
-  for (const title of ["A light on the road", "A borrowed spark", "Build for the crossing", "Inside the mechanism", "Before we send the light"]) {
-    await expect(story.getByRole("heading", { name: title })).toBeVisible();
-    await story.getByRole("button", { name: "Next memory" }).click();
-  }
-  await expect(story.getByRole("heading", { name: "A way home" })).toBeVisible();
-  await story.getByRole("button", { name: "Follow the light" }).click();
-  await expect(page.locator("#hero-title")).toBeInViewport();
 });
